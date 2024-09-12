@@ -9,11 +9,11 @@ bool ValidatePassword(const std::string& password) {
         if (c < 33 || 126 < c) {
             return false;
         }
-        if ('a' < c && c < 'z') {
+        if ('a' <= c && c <= 'z') {
             small = 1;
-        } else if ('A' < c && c < 'Z') {
+        } else if ('A' <= c && c <= 'Z') {
             capital = 1;
-        } else if ('0' < c && c < '9') {
+        } else if ('0' <= c && c <= '9') {
             digit = 1;
         } else {
             other = 1;
