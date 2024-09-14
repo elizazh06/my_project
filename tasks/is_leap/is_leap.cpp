@@ -1,8 +1,9 @@
 #include "is_leap.h"
+#include <cstdint>
 
 bool IsLeap(int year) {
-    constexpr int exception1 = 100;
-    constexpr int exception2 = 400;
-    constexpr int leap_divisor = 4;
-    return year % exception2 == 0 || (year % exception1 && year % leap_divisor == 0);
+    constexpr int32_t EXCEPTION1 = 100;
+    constexpr int32_t EXCEPTION2 = 400;
+    constexpr int32_t LEAP_DIVISOR = 4;
+    return year % EXCEPTION2 == 0 || (year % EXCEPTION1 && year % LEAP_DIVISOR == 0);
 }
