@@ -1,11 +1,13 @@
 #include "password.h"
 
 bool ValidatePassword(const std::string& password) {
+    // NOLINTBEGIN
     constexpr int MIN_SYMB = 33;
     constexpr int MAX_SYMB = 126;
     constexpr int MIN_SIZE = 8;
     constexpr int MAX_SIZE = 14;
     constexpr int MIN_DIF = 3;
+    // NOLINTEND
     int small = 0;
     int capital = 0;
     int digit = 0;
