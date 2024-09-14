@@ -1,17 +1,18 @@
 #include "password.h"
 
 bool ValidatePassword(const std::string& password) {
-    constexpr int min_symb = 33;
-    constexpr int max_symb = 126;
-    constexpr int min_size = 8;
-    constexpr int max_size = 14;
-    constexpr int min_dif = 3;
+    constexpr int MIN_SYMB = 33;
+    constexpr int MAX_SYMB = 126;
+    constexpr int MIN_SIZE = 8;
+    constexpr int MAX_SIZE = 14;
+    constexpr int MIN_DIF = 3;
     int small = 0;
     int capital = 0;
     int digit = 0;
     int other = 0;
-    for (auto c: password) {
-        if (c < min_symb || max_symb < c) {
+    for (int i = 0; i < static_cast<int>(password.size()); ++i) {
+        char c = password[i];
+        if (c < MIN_SYMB || MAX_SYMB < c) {
             return false;
         }
         if ('a' <= c && c <= 'z') {
@@ -24,5 +25,5 @@ bool ValidatePassword(const std::string& password) {
             other = 1;
         }
     }
-    return min_size <= password.size() && password.size() <= max_size && small + capital + digit + other >= min_dif;
+    return MIN_SIZE <= password.size() && password.size() <= MAX_SIZE && small + capital + digit + other >= MIN_DIF;
 }
