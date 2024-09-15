@@ -28,5 +28,5 @@ bool ValidatePassword(const std::string& password) {
         }
     }
     bool right_size = MIN_SIZE <= password.size() && password.size() <= MAX_SIZE;
-    return  right_size && has_small + has_capital + has_digit + has_other >= MIN_DIFFERENT;
+    return  right_size && has_small + static_cast<int32_t>(has_capital) + has_digit + has_other >= MIN_DIFFERENT;
 }
