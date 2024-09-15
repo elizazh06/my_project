@@ -28,7 +28,7 @@ bool ValidatePassword(const std::string& password) {
         }
     }
     bool right_size = MIN_SIZE <= password.size() && password.size() <= MAX_SIZE;
-    int32_t different = static_cast<int32_t>(has_capital) + static_cast<int32_t>(has_small)
-                        + static_cast<int32_t>(has_digit) + static_cast<int32_t>(has_other);
+    int32_t different = static_cast<int32_t>(has_capital) + static_cast<int32_t>(has_small);
+    different += static_cast<int32_t>(has_digit) + static_cast<int32_t>(has_other);
     return  right_size && has_small + different >= MIN_DIFFERENT;
 }
