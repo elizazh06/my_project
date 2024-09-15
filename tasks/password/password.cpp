@@ -2,30 +2,31 @@
 
 bool ValidatePassword(const std::string& password) {
     // NOLINTBEGIN
-    constexpr int MIN_SYMB = 33;
-    constexpr int MAX_SYMB = 126;
-    constexpr int MIN_SIZE = 8;
-    constexpr int MAX_SIZE = 14;
-    constexpr int MIN_DIF = 3;
+    constexpr char MIN_SYMBOL = 33;
+    constexpr char MAX_SYMBOL = 126;
+    constexpr int32_t MIN_SIZE = 8;
+    constexpr int32_t MAX_SIZE = 14;
+    constexpr int32_t MIN_DIFFERENT = 3;
     // NOLINTEND
-    int small = 0;
-    int capital = 0;
-    int digit = 0;
-    int other = 0;
+    bool has_small = false;
+    bool has_capital = false;
+    bool has_digit = false;
+    bool has_other = false;
     for (int i = 0; i < static_cast<int>(password.size()); ++i) {
         char c = password[i];
-        if (c < MIN_SYMB || MAX_SYMB < c) {
+        if (c < MIN_SYMBOL || MAX_SYMBOL < c) {
             return false;
         }
-        if ('a' <= c && c <= 'z') {
-            small = 1;
-        } else if ('A' <= c && c <= 'Z') {
-            capital = 1;
-        } else if ('0' <= c && c <= '9') {
-            digit = 1;
+        if (islower(c)) {
+            has_small = true;
+        } else if (isupper(c)) {
+            has_capital = true;
+        } else if (isdigit(c)) {
+            has_digit = true;
         } else {
-            other = 1;
+            has_other = true;
         }
     }
-    return MIN_SIZE <= password.size() && password.size() <= MAX_SIZE && small + capital + digit + other >= MIN_DIF;
+    bool right_size = MIN_SIZE <= password.size() && password.size() <= MAX_SIZE;
+    return  right_size && has_small + has_capital + has_digit + has_other >= MIN_DIFFERENT;
 }
