@@ -16,6 +16,9 @@ bool IsPalindrome(const std::string& str) {
         if (str[first_pointer] != str[second_pointer]) {
             return false;
         }
+        if (first_pointer == second_pointer) {
+            break;
+        }
         ++first_pointer;
         --second_pointer;
     }
