@@ -12,7 +12,7 @@ bool ValidatePassword(const std::string& password) {
     bool has_capital = false;
     bool has_digit = false;
     bool has_other = false;
-    for (int i = 0; i < static_cast<int>(password.size()); ++i) {
+    for (size_t i = 0; i < password.size(); ++i) {
         char c = password[i];
         if (c < MIN_SYMBOL || MAX_SYMBOL < c) {
             return false;
