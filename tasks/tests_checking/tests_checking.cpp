@@ -5,7 +5,7 @@
 std::vector<std::string> StudentsOrder(const std::vector<StudentAction>& student_actions,
                                        const std::vector<size_t>& queries) {
     std::deque<std::string> order;
-    for (auto &action : student_actions) {
+    for (auto& action : student_actions) {
         if (action.side == Side::Top) {
             order.push_front(action.name);
         } else {
