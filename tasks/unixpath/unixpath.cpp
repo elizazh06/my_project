@@ -20,6 +20,9 @@ std::string NormalizePath(std::string_view current_working_dir, std::string_view
     std::vector<std::string_view> current_directory = Split(current_working_dir);
     std::vector<std::string_view> changes = Split(path);
     size_t current_place = current_directory.size() - 1;
+    if (path[0] == '/') {
+        current_place = 0;
+    }
     for (auto& change : changes) {
         if (change == "..") {
             if (current_place > 0) {
