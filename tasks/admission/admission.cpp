@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-bool operator< (Date date1, Date date2) {
+bool operator<(Date date1, Date date2) {
     return std::tie(date1.year, date1.month, date1.day) < std::tie(date2.year, date2.month, date2.day);
 }
 
