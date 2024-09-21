@@ -7,7 +7,10 @@ std::vector<std::string_view> Split(std::string_view& str) {
     size_t pointer = 0;
     while (pointer < str.size()) {
         size_t next_divider = std::min(str.find('/', pointer), str.size());
-        answer.push_back(str.substr(pointer, next_divider - pointer));
+        std::string_view new_part = str.substr(pointer, next_divider - pointer);
+        if (answer.empty() || !new_part.empty()) {
+            answer.push_back(new_part);
+        }
         pointer = next_divider + 1;
     }
     return answer;
