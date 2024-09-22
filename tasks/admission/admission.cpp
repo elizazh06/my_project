@@ -18,22 +18,21 @@ bool ApplicantComparator(const Applicant* applicant1, const Applicant* applicant
 }
 
 AdmissionTable FillUniversities(const std::vector<University>& universities, const std::vector<Applicant>& applicants) {
-    std::vector<const Applicant*> ordered;
+    std::vector<const Applicant*> ordered_by_points;
     for (auto& applicant : applicants) {
-        ordered.push_back(&applicant);
+        ordered_by_points.push_back(&applicant);
     }
-    std::sort(ordered.begin(), ordered.end(), ApplicantComparator);
-    std::unordered_map<std::string, size_t> count;
-    std::unordered_map<std::string, const University*> university_by_name;
+    std::sort(ordered_by_points.begin(), ordered_by_points.end(), ApplicantComparator);
+    std::unordered_map<std::string, size_t> places_left;
     for (auto& university : universities) {
-        university_by_name[university.name] = &university;
+        places_left[university.name] = university.max_students;
     }
     AdmissionTable result;
-    for (auto& applicant : ordered) {
-        for (auto& name : applicant->wish_list) {
-            if (count[name] < university_by_name[name]->max_students) {
-                ++count[name];
-                result[name].push_back(&(applicant->student));
+    for (auto& applicant : ordered_by_points) {
+        for (auto& university : applicant->wish_list) {
+            if (places_left[university]) {
+                --places_left[university];
+                result[university].push_back(&(applicant->student));
                 break;
             }
         }
