@@ -1,4 +1,9 @@
 add_executable(
         archiver
         archiver.cpp
+        encoder.cpp
+        decoder.cpp
+        reader.cpp
+        writer.cpp
+        trie.cpp
 )
